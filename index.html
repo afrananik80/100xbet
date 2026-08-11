@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Casino Demo</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#080b14;color:#fff}
+header{background:#111827;padding:16px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold;color:#ffd43b}
+.balance{background:#20283b;padding:10px 16px;border-radius:20px;color:#ffd43b}
+
+.hero{text-align:center;padding:55px 20px;background:linear-gradient(135deg,#161d35,#260d32)}
+.hero h1{font-size:42px;margin-bottom:12px}
+.hero span{color:#ffd43b}
+.hero p{color:#b8bfd1;margin-bottom:25px}
+
+.container{max-width:1000px;margin:auto;padding:35px 20px}
+.notice{background:#171e30;border:1px solid #303950;padding:14px;border-radius:10px;text-align:center;color:#b9c0d0;margin-bottom:25px}
+
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.game{background:#121827;border:1px solid #29334b;border-radius:15px;padding:25px;text-align:center}
+.game .icon{font-size:45px;margin-bottom:10px}
+.game h3{margin-bottom:8px}
+.game p{font-size:13px;color:#929bad}
+button{border:0;border-radius:8px;padding:11px 18px;margin-top:14px;font-weight:bold;cursor:pointer}
+.play{background:#ffd43b;color:#111}
+.deposit{background:#27d17f;color:#07150d}
+.withdraw{background:#ff647c;color:white}
+
+.panel{background:#121827;border-radius:15px;padding:25px;margin-top:30px}
+input{width:100%;padding:13px;margin-top:10px;border-radius:8px;border:1px solid #374158;background:#0b101d;color:#fff}
+
+#app{display:none}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#151c2d;padding:30px;border-radius:15px;width:100%;max-width:400px}
+.modal-box h2{text-align:center;margin-bottom:15px}
+.close{background:#555;color:white}
+
+footer{text-align:center;padding:25px;color:#737c91;margin-top:30px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎰 Royal Casino</div>
+  <div class="balance">💰 <span id="coins">0</span> Demo Coins</div>
+</header>
+
+<div id="login">
+
+<section class="hero">
+  <h1>Welcome to <span>Royal Casino</span></h1>
+  <p>Play casino-style demo games with virtual coins.</p>
+  <button class="play" onclick="openSignup()">Create Demo Account</button>
+</section>
+
+</div>
+
+<div id="app">
+
+<section class="hero">
+  <h1>🎰 Royal <span>Casino</span></h1>
+  <p>Welcome, <span id="username"></span>!</p>
+
+  <button class="deposit" onclick="depositDemo()">💳 Deposit Demo</button>
+  <button class="withdraw" onclick="withdrawDemo()">💸 Withdraw Demo</button>
+</section>
+
+<div class="container">
+
+<div class="notice">
+⚠️ DEMO MODE — All coins are virtual and have no real-world monetary value.
+</div>
+
+<h2>🎮 Games</h2>
+
+<div class="games">
+
+<div class="game">
+<div class="icon">✈️</div>
+<h3>Aviator Demo</h3>
+<p>Crash-style virtual game</p>
+<button class="play" onclick="playGame(2)">PLAY</button>
+</div>
+
+<div class="game">
+<div class="icon">🎰</div>
+<h3>Slot Machine</h3>
+<p>Spin for virtual coins</p>
+<button class="play" onclick="playGame(1)">SPIN</button>
+</div>
+
+<div class="game">
+<div class="icon">🎲</div>
+<h3>Dice</h3>
+<p>Roll virtual dice</p>
+<button class="play" onclick="playGame(1)">ROLL</button>
+</div>
+
+<div class="game">
+<div class="icon">🎡</div>
+<h3>Roulette</h3>
+<p>Virtual roulette</p>
+<button class="play" onclick="playGame(2)">PLAY</button>
+</div>
+
+<div class="game">
+<div class="icon">🃏</div>
+<h3>Blackjack</h3>
+<p>Virtual card game</p>
+<button class="play" onclick="playGame(2)">PLAY</button>
+</div>
+
+<div class="game">
+<div class="icon">🪙</div>
+<h3>Coin Flip</h3>
+<p>Heads or tails</p>
+<button class="play" onclick="playGame(1)">FLIP</button>
+</div>
+
+</div>
+
+<div class="panel">
+<h2>💰 Demo Wallet</h2>
+<p style="margin-top:12px">
+Balance: <b><span id="walletCoins">0</span> Demo Coins</b>
+</p>
+
+<button class="deposit" onclick="depositDemo()">Deposit Demo</button>
+<button class="withdraw" onclick="withdrawDemo()">Withdraw Demo</button>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Royal Casino Demo — Virtual Coins Only
+</footer>
+
+<div class="modal" id="signupModal" style="display:none">
+<div class="modal-box">
+<h2>Create Account</h2>
+
+<input id="name" placeholder="Enter your name">
+
+<button class="play" onclick="createAccount()">Create Account</button>
+<button class="close" onclick="closeSignup()">Cancel</button>
+
+<p style="margin-top:15px;color:#9da6bb;font-size:13px">
+New demo accounts receive 10 virtual coins.
+</p>
+</div>
+</div>
+
+<script>
+
+let coins = 0;
+
+function openSignup(){
+  document.getElementById("signupModal").style.display="flex";
+}
+
+function closeSignup(){
+  document.getElementById("signupModal").style.display="none";
+}
+
+function createAccount(){
+
+  let name=document.getElementById("name").value.trim();
+
+  if(!name){
+    alert("Please enter your name.");
+    return;
+  }
+
+  coins=10;
+
+  document.getElementById("username").innerText=name;
+  document.getElementById("coins").innerText=coins;
+  document.getElementById("walletCoins").innerText=coins;
+
+  document.getElementById("login").style.display="none";
+  document.getElementById("app").style.display="block";
+  closeSignup();
+
+  alert("Account created! You received 10 Demo Coins.");
+}
+
+function updateCoins(){
+  document.getElementById("coins").innerText=coins;
+  document.getElementById("walletCoins").innerText=coins;
+}
+
+function playGame(cost){
+
+  if(coins<cost){
+    alert("Not enough Demo Coins. Use the Demo Deposit button.");
+    return;
+  }
+
+  coins-=cost;
+
+  let win=Math.random()<0.45;
+
+  if(win){
+    let reward=cost*2;
+    coins+=reward;
+    alert("🎉 You won "+reward+" Demo Coins!");
+  }else{
+    alert("😔 You lost this round.");
+  }
+
+  updateCoins();
+}
+
+function depositDemo(){
+  alert(
+    "DEMO DEPOSIT\n\n"+
+    "This is only a demonstration.\n"+
+    "No real payment or money will be processed."
+  );
+}
+
+function withdrawDemo(){
+  if(coins<=0){
+    alert("You have no Demo Coins to withdraw.");
+    return;
+  }
+
+  alert(
+    "DEMO WITHDRAWAL\n\n"+
+    "Withdrawal is disabled in Demo Mode.\n"+
+    "Demo Coins have no real monetary value."
+  );
+}
+
+</script>
+
+</body>
+</html>
